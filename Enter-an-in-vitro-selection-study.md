@@ -1,5 +1,7 @@
 ## Step 1: Create `-ivsel.csv` under `worksheets/invitro_selection/` folder
 
+Small trick: use https://www.chatpdf.com/ to help you to quickly locate the description of cell line, passage time length, etc.
+
 Use any existing `*-ivsel.csv` as a template to create a worksheet that includes all information of an in vitro selection study:
 
 - `RefName`: article name, should match `ref_name` in the lookup table [`tables/articles.csv`](https://github.com/hivdb/hivdb3-payload/tree/main/tables/articles.csv)
