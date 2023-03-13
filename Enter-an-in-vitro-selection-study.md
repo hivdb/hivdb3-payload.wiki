@@ -14,3 +14,22 @@ Use any existing `*-ivsel.csv` as a template to create a worksheet that includes
 - `Cumulative culture time`: An optional time length. When the `Delta mutations` are extracted, it indicates how many days/weeks/months the strain was cultured. It can be prefixed with a comparison symbol ">", "<", "=", or "~". "=" can be omitted. Use d/day, w/week, m/month, or ord/seq to represent "days", "weeks", "months," and "ordinal." The "ordinal" is a special unit used for knowing the orders of serial passage without knowing the exact/rough time of how long each passage took.
 - `Gene`: The HIV gene that the drug class is mainly targeted for. For example, for NRTI and NNRTI, RT should be entered. Only one gene should be entered.
 - `Delta mutations`: The developed mutations during the cell culture. Don't enter a mutation that already exists in `Baseline mutations` unless it is a part of mixtures.
+
+## Step 2: update lookup tables
+
+If there are any restricted values (`RefName`, `Regimen`, and `BaselineRefSeq`) used in step 1 but not presented in the lookup tables, corresponding rows must be added to following lookup tables:
+- [`tables/articles.csv`](https://github.com/hivdb/hivdb3-payload/tree/main/tables/articles.csv)
+- [`tables/drugs.csv`](https://github.com/hivdb/hivdb3-payload/tree/main/tables/drugs.csv)
+- [`worksheets/isolates/baseline_isolates.csv`](https://github.com/hivdb/hivdb3-payload/tree/main/worksheets/isolates/baseline_isolates.csv)
+
+## Step 3: subtype and Genbank information of `Strain`
+
+For isolates that listed in step 1 `Strain` but not listed in `worksheets/isolates/baseline_isolates.csv`, subtype and Genbank information can be added to `worksheets/isolate_extracols.csv` table.
+
+## Step 4: Generate CSV files
+
+Run this command from [hivdb/hivdb3](https://github.com/hivdb/hivdb3) repository to automatically generate CSV files which can be imported to the database:
+
+```shell
+make payload
+```
